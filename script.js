@@ -14,7 +14,6 @@ menuToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 
-// Close the menu after clicking a link (mobile)
 mainNav.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => {
     mainNav.classList.remove("open");
@@ -22,9 +21,45 @@ mainNav.querySelectorAll("a").forEach((link) => {
   });
 });
 
+// ---------- Countdown to December 18, 2026 at 6:00 PM EST ----------
+// EST = UTC-5, so this is 23:00 UTC on December 18.
+const launchDate = new Date("2026-12-18T18:00:00-05:00").getTime();
+const cdDays = document.getElementById("cd-days");
+const cdHours = document.getElementById("cd-hours");
+const cdMins = document.getElementById("cd-mins");
+const cdSecs = document.getElementById("cd-secs");
+const cdNote = document.getElementById("countdownNote");
+
+function updateCountdown() {
+  const timeLeft = launchDate - Date.now();
+
+  if (timeLeft <= 0) {
+    cdDays.textContent = cdHours.textContent = cdMins.textContent = cdSecs.textContent = "00";
+    cdNote.textContent = "The wait is over — the new game is here!";
+    return false; // stops the timer
+  }
+
+  const seconds = Math.floor(timeLeft / 1000) % 60;
+  const minutes = Math.floor(timeLeft / 1000 / 60) % 60;
+  const hours = Math.floor(timeLeft / 1000 / 60 / 60) % 24;
+  const days = Math.floor(timeLeft / 1000 / 60 / 60 / 24);
+
+  cdDays.textContent = String(days).padStart(2, "0");
+  cdHours.textContent = String(hours).padStart(2, "0");
+  cdMins.textContent = String(minutes).padStart(2, "0");
+  cdSecs.textContent = String(seconds).padStart(2, "0");
+  return true;
+}
+
+if (updateCountdown()) {
+  const countdownTimer = setInterval(() => {
+    if (!updateCountdown()) clearInterval(countdownTimer);
+  }, 1000);
+}
+
 // Scroll-reveal animation for major blocks
 const revealTargets = document.querySelectorAll(
-  ".section-head, .game-card, .about-grid > *, .team-card, .contact-inner"
+  ".section-head, .coming-soon, .about-grid > *, .team-card, .contact-inner"
 );
 
 if ("IntersectionObserver" in window) {
