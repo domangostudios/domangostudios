@@ -21,11 +21,21 @@
         <span></span><span></span><span></span>
       </button>
 
-      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <a href="#games">Games</a>
-        <a href="#about">About</a>
-        <a href="#team">Team</a>
-        <a href="https://discord.gg/DvKK5fVwhd" target="_blank" rel="noopener noreferrer" class="nav-cta">Join Discord ↗</a>
+      <nav class="main-nav" id="mainNav" aria-label="Account navigation">
+        <div class="nav-auth" id="navAuth">
+          <button type="button" class="auth-link" id="signInBtn">Sign in</button>
+          <button type="button" class="btn btn-primary btn-sm" id="signUpBtn">Create account</button>
+          <div class="user-chip hidden" id="userChip">
+            <span class="user-avatar" id="userAvatar">🥭</span>
+            <span class="user-name" id="userName">Mango</span>
+            <button type="button" class="chip-caret" id="userMenuBtn" aria-label="Account menu" aria-expanded="false">▾</button>
+            <div class="user-menu hidden" id="userMenu">
+              <button type="button" id="settingsBtn">⚙️ Settings</button>
+              <button type="button" id="adminPanelBtn" class="hidden">✏️ Post news (admin)</button>
+              <button type="button" id="signOutBtn">↩ Sign out</button>
+            </div>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -83,6 +93,33 @@
     </div>
   </section>
 
+  <!-- ============ NEWS ============ -->
+  <section class="section section-alt" id="news">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Straight from Mango</p>
+        <h2>News &amp; Announcements</h2>
+        <p class="section-sub">Studio updates, sneak peeks and release news — every post shows who wrote it and exactly when it went up.</p>
+      </div>
+
+      <!-- Only visible when the logged-in account is an admin -->
+      <div class="admin-bar hidden" id="adminBar">
+        <div class="admin-bar-head">
+          <span class="admin-badge">ADMIN</span>
+          <strong>Post an announcement</strong>
+          <span class="admin-hint">It will be stamped with your name, the day and the time.</span>
+        </div>
+        <form class="admin-form" id="newsForm">
+          <input type="text" id="newsTitle" placeholder="Announcement title" maxlength="90" required />
+          <textarea id="newsBody" placeholder="What's new at Do Mango Studios?" rows="3" maxlength="700" required></textarea>
+          <button type="submit" class="btn btn-primary">Publish news</button>
+        </form>
+      </div>
+
+      <div class="news-grid" id="newsGrid"></div>
+    </div>
+  </section>
+
   <!-- ============ ABOUT ============ -->
   <section class="section section-alt" id="about">
     <div class="container about-grid">
@@ -131,6 +168,18 @@
     </div>
   </section>
 
+  <!-- ============ MANGO ASSISTANT ============ -->
+  <section class="section" id="assistant">
+    <div class="container assistant-inner">
+      <div>
+        <p class="eyebrow">Have a question?</p>
+        <h2>Talk to <span class="gradient-text">Mango Assistant.</span></h2>
+        <p class="section-sub">Ask about the new game, the release date, or just say hi. Every message shows who sent it, and Mango will reply right here.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="assistantCta">Open Mango Assistant <span aria-hidden="true">💬</span></button>
+    </div>
+  </section>
+
   <!-- ============ DISCORD ============ -->
   <section class="section contact-section" id="discord">
     <div class="container contact-inner">
@@ -154,6 +203,151 @@
       </div>
     </div>
   </footer>
+
+  <!-- ============ ACCOUNT MODAL ============ -->
+  <div class="modal-backdrop hidden" id="authModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button type="button" class="modal-close" id="authClose" aria-label="Close">×</button>
+      <div class="modal-brand"><span>🥭</span> Do Mango Studios</div>
+      <h3 id="authTitle">Welcome to the studio</h3>
+      <p class="modal-sub" id="authSub">Make an account to follow news, post as yourself, and chat with Mango Assistant.</p>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-tab="login" role="tab">Sign in</button>
+        <button type="button" class="auth-tab" data-tab="register" role="tab">Create account</button>
+      </div>
+
+      <form class="auth-form" id="loginForm">
+        <label>Username
+          <input type="text" id="loginUser" autocomplete="username" placeholder="Your username" required />
+        </label>
+        <label>Password
+          <input type="password" id="loginPass" autocomplete="current-password" placeholder="Your password" required />
+        </label>
+        <label>Secret PIN <span class="optional">(6 digits, if your account has one)</span>
+          <input type="password" id="loginPin" inputmode="numeric" autocomplete="off" placeholder="••••••" maxlength="6" pattern="[0-9]{6}" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+      </form>
+
+      <form class="auth-form hidden" id="registerForm">
+        <label>Username
+          <input type="text" id="registerUser" autocomplete="username" placeholder="Pick a username" minlength="3" maxlength="24" required />
+        </label>
+        <label>Email <span class="optional">(optional)</span>
+          <input type="email" id="registerEmail" autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label>Password
+          <input type="password" id="registerPass" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required />
+        </label>
+        <label>Confirm password
+          <input type="password" id="registerConfirm" autocomplete="new-password" placeholder="Type it again" minlength="6" required />
+        </label>
+        <label>Secret PIN <span class="optional">(optional, 6 digits)</span>
+          <input type="password" id="registerPin" inputmode="numeric" autocomplete="off" placeholder="••••••" maxlength="6" pattern="[0-9]{6}" />
+        </label>
+        <label>Confirm secret PIN
+          <input type="password" id="registerPinConfirm" inputmode="numeric" autocomplete="off" placeholder="Type it again" maxlength="6" pattern="[0-9]{6}" />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Create my account</button>
+      </form>
+
+      <p class="auth-error hidden" id="authError" role="alert"></p>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS MODAL ============ -->
+  <div class="modal-backdrop hidden" id="settingsModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <button type="button" class="modal-close" id="settingsClose" aria-label="Close">×</button>
+      <div class="modal-brand"><span>⚙️</span> Account settings</div>
+      <h3 id="settingsTitle">Account settings</h3>
+      <p class="modal-sub">Signed in as <strong id="settingsUser">Mango</strong>. Your email, password and PIN are never shown anywhere on the site.</p>
+
+      <form class="auth-form" id="passwordForm">
+        <label>Current password
+          <input type="password" id="currentPass" autocomplete="current-password" placeholder="Your current password" required />
+        </label>
+        <label>New password
+          <input type="password" id="newPass" autocomplete="new-password" placeholder="At least 6 characters" minlength="6" required />
+        </label>
+        <label>Confirm new password
+          <input type="password" id="confirmPass" autocomplete="new-password" placeholder="Type the new password again" minlength="6" required />
+        </label>
+        <button type="submit" class="btn btn-primary btn-block">Update password</button>
+      </form>
+
+      <div class="settings-section">
+        <h4>Secret PIN</h4>
+        <p class="modal-sub">Your PIN is asked for when you sign in. Leave it blank if you don't have one yet.</p>
+        <form class="auth-form" id="pinForm">
+          <label>Current PIN
+            <input type="password" id="currentPin" inputmode="numeric" autocomplete="off" placeholder="Leave blank if none" maxlength="6" pattern="[0-9]{6}" />
+          </label>
+          <label>New PIN (6 digits)
+            <input type="password" id="newPin" inputmode="numeric" autocomplete="off" placeholder="••••••" maxlength="6" pattern="[0-9]{6}" required />
+          </label>
+          <label>Confirm new PIN
+            <input type="password" id="confirmPin" inputmode="numeric" autocomplete="off" placeholder="Type it again" maxlength="6" pattern="[0-9]{6}" required />
+          </label>
+          <button type="submit" class="btn btn-primary btn-block">Save PIN</button>
+        </form>
+      </div>
+
+      <p class="auth-error hidden" id="settingsError" role="alert"></p>
+    </div>
+  </div>
+
+  <!-- ============ MANGO ASSISTANT CHAT ============ -->
+  <button type="button" class="chat-fab" id="chatFab" aria-label="Open Mango Assistant">
+    <span class="fab-emoji">🥭</span><span class="fab-label">Mango Assistant</span>
+  </button>
+
+  <aside class="chat-panel hidden" id="chatPanel" aria-label="Mango Assistant chat">
+    <header class="chat-head">
+      <div class="chat-title">
+        <span class="chat-avatar">🥭</span>
+        <div>
+          <strong>Mango Assistant</strong>
+          <small id="chatStatus">Online · replies instantly</small>
+        </div>
+      </div>
+      <button type="button" class="chat-close" id="chatClose" aria-label="Close chat">×</button>
+    </header>
+
+    <div class="chat-tabs" role="tablist">
+      <button type="button" class="chat-tab active" data-chat-tab="assistant" role="tab">Assistant</button>
+      <button type="button" class="chat-tab" data-chat-tab="members" role="tab">Members</button>
+    </div>
+
+    <div class="chat-view" id="assistantView">
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+      <div class="chat-admin-toggle hidden" id="adminReplyRow">
+        <label><input type="checkbox" id="adminReplyToggle" /> Reply as Mango (admin)</label>
+      </div>
+      <form class="chat-form" id="chatForm">
+        <input type="text" id="chatInput" placeholder="Type a message…" maxlength="500" autocomplete="off" required />
+        <button type="submit" aria-label="Send message">➤</button>
+      </form>
+      <div class="chat-foot">Talking as <strong id="chatIdentity">Guest</strong></div>
+    </div>
+
+    <div class="chat-view hidden" id="memberView">
+      <div class="member-search-wrap">
+        <input type="search" id="memberSearch" class="member-search" placeholder="Search members by username…" maxlength="24" autocomplete="off" />
+        <div class="member-results" id="memberResults"></div>
+      </div>
+      <div class="dm-head" id="dmHeading">No conversation selected</div>
+      <div class="dm-messages" id="dmMessages" aria-live="polite"></div>
+      <form class="chat-form" id="dmForm">
+        <input type="text" id="dmInput" placeholder="Message a member…" maxlength="500" autocomplete="off" required />
+        <button type="submit" aria-label="Send member message">➤</button>
+      </form>
+      <div class="chat-foot">Only usernames are shown — emails and passwords stay private. Messages are saved in this browser.</div>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
