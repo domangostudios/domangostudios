@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NEXUS PLAY — 100+ Games</title>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Inter,system-ui,"Segoe UI",Arial,sans-serif}
 body{background:#070714;color:#fff;min-height:100vh;background-image:radial-gradient(circle at 12% 8%,#7c3aed88,transparent 38%),radial-gradient(circle at 88% 18%,#06b6d455,transparent 36%),radial-gradient(circle at 50% 95%,#ec489944,transparent 42%),linear-gradient(160deg,#070714,#0f0c29,#0b1220)}
@@ -66,6 +67,18 @@ iframe.web{width:100%;height:64vh;border:0;border-radius:18px;background:#fff}
 #toast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:400;background:linear-gradient(135deg,#8b5cf6,#ec4899);padding:13px 20px;border-radius:999px;font-weight:900;box-shadow:0 14px 36px #000a;max-width:92vw;text-align:center}
 .kbd{background:#fff2;border:1px solid #fff3;border-bottom-width:3px;padding:2px 8px;border-radius:7px;font-size:12px}
 video{width:min(520px,100%);border-radius:18px;background:#111}
+/* calculator login */
+.calc{background:#0d0d1f;border:1px solid #ffffff24;border-radius:22px;padding:16px;box-shadow:inset 0 1px 0 #ffffff22,0 18px 40px #0008}
+.calcDisp{background:#04150c;color:#4ade80;font-family:ui-monospace,Consolas,monospace;font-size:34px;font-weight:800;text-align:right;padding:18px 16px;border-radius:14px;border:1px solid #22c55e44;min-height:72px;overflow:hidden;letter-spacing:2px}
+.calcGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:12px}
+.calcBtn{padding:16px 0;font-size:19px;font-weight:900;border-radius:14px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;cursor:pointer}
+.calcBtn:hover{background:#ffffff24}.calcBtn:active{transform:scale(.95)}
+.calcBtn.op{background:#8b5cf633;color:#ddd6fe}.calcBtn.eq{background:linear-gradient(135deg,#8b5cf6,#ec4899);color:#fff;border:0}
+/* music bar */
+#musicBar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:240;width:min(680px,96vw);background:#101024e8;border:1px solid #ffffff2c;border-radius:20px;padding:10px 14px;backdrop-filter:blur(16px);box-shadow:0 20px 50px #000a}
+#musicBar select{width:auto}
+.meetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.meetGrid video{width:100%;aspect-ratio:4/3;object-fit:cover}
 .err{background:#450a0a;color:#fecaca;border:1px solid #ef4444;border-radius:12px;padding:10px;margin-top:10px;font-size:13px;word-break:break-word}
 </style></head>
 <body>
@@ -80,14 +93,24 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
  <form class="card" id="loginForm" autocomplete="off">
   <label>Player name</label><input id="loginName" placeholder="e.g. AlexGamer">
   <label>Profile photo (optional)</label><input type="file" id="loginPhoto" accept="image/*">
-  <label>Unlock code</label><input id="codeInput" class="codeIn" maxlength="4" inputmode="numeric" placeholder="••••" autocomplete="off">
+  <div class="calc" style="margin-top:18px">
+   <div class="calcDisp" id="calcDisp">0</div>
+   <div class="calcGrid" id="calcGrid">
+    <button type="button" class="calcBtn op" data-k="C">C</button><button type="button" class="calcBtn op" data-k="back">⌫</button><button type="button" class="calcBtn op" data-k="%">%</button><button type="button" class="calcBtn op" data-k="/">÷</button>
+    <button type="button" class="calcBtn" data-k="7">7</button><button type="button" class="calcBtn" data-k="8">8</button><button type="button" class="calcBtn" data-k="9">9</button><button type="button" class="calcBtn op" data-k="*">×</button>
+    <button type="button" class="calcBtn" data-k="4">4</button><button type="button" class="calcBtn" data-k="5">5</button><button type="button" class="calcBtn" data-k="6">6</button><button type="button" class="calcBtn op" data-k="-">−</button>
+    <button type="button" class="calcBtn" data-k="1">1</button><button type="button" class="calcBtn" data-k="2">2</button><button type="button" class="calcBtn" data-k="3">3</button><button type="button" class="calcBtn op" data-k="+">+</button>
+    <button type="button" class="calcBtn" data-k="00">00</button><button type="button" class="calcBtn" data-k="0">0</button><button type="button" class="calcBtn" data-k=".">.</button><button type="button" class="calcBtn eq" data-k="=">=</button>
+   </div>
+   <input id="codeInput" class="hidden" autocomplete="off">
+  </div>
   <div id="loginErr"></div>
   <button type="submit" class="btn" style="width:100%;margin-top:16px;font-size:17px">🔓 Unlock 100+ Games</button>
   <div style="display:flex;gap:8px;margin-top:12px">
    <button type="button" class="ghost" id="btnNotifyLogin" style="flex:1">🔔 Notifications</button>
    <button type="button" class="ghost" id="btnSoundLogin" style="flex:1">🔊 Test sound</button>
   </div>
-  <p style="font-size:12px;color:#94a3b8;margin-top:12px;text-align:center">Code: <b style="color:#e2e8f0">4321</b> · Press Enter to unlock</p>
+  <p style="font-size:12px;color:#94a3b8;margin-top:12px;text-align:center">Use the calculator — enter the code, then press <b>=</b></p>
  </form>
 </div></section>
 
@@ -120,14 +143,23 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
 <section id="page-browser" class="hidden">
  <h1 style="font-size:36px">🌐 Web Browser</h1>
  <p style="color:#c7d2fe;margin:8px 0">Browse inside Nexus Play. Some sites (like Google) block embedding — use "Open externally" for those.</p>
- <div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0">
-  <input id="urlBar" style="flex:1;min-width:240px" value="https://en.wikipedia.org/wiki/Chess">
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center">
+  <button class="ghost" id="webBack" title="Back">←</button><button class="ghost" id="webFwd" title="Forward">→</button><button class="ghost" id="webReload" title="Reload">⟳</button><button class="ghost" id="webHome" title="Home">⌂</button>
+  <input id="urlBar" style="flex:1;min-width:230px" value="https://en.wikipedia.org/wiki/Chess">
   <button class="btn" id="goWebBtn">Go →</button>
-  <button class="ghost" data-url="https://en.wikipedia.org/wiki/Video_game">🎮 Wiki</button>
-  <button class="ghost" data-url="https://www.openstreetmap.org/export/embed.html">🗺️ Map</button>
+  <button class="ghost" id="webBookmark">★ Bookmark</button>
   <button class="ghost" id="webExternal">↗ Open externally</button>
  </div>
- <iframe id="webFrame" class="web" sandbox="allow-scripts allow-same-origin allow-popups" src="https://en.wikipedia.org/wiki/Chess"></iframe>
+ <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+  <button class="ghost" data-url="https://en.wikipedia.org/wiki/Video_game">🎮 Wiki</button>
+  <button class="ghost" data-url="https://www.openstreetmap.org/export/embed.html">🗺️ Map</button>
+  <button class="ghost" data-url="https://en.wikipedia.org/wiki/Chess">♟️ Chess</button>
+  <button class="ghost" data-url="https://en.wikipedia.org/wiki/Airplane">✈️ Planes</button>
+  <button class="ghost" data-url="https://www.britannica.com/science">🧪 Science</button>
+ </div>
+ <p id="webHint" style="color:#fbbf24;font-size:13px;margin-bottom:8px">💡 Tip: typing words searches the web. If a page shows blank/blocked, that site forbids embedding — use ↗ Open externally. Sites that work great: Wikipedia, Britannica, OpenStreetMap, Internet Archive.</p>
+ <div id="webBookmarks" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+ <iframe id="webFrame" class="web" sandbox="allow-scripts allow-same-origin allow-popups allow-forms" src="https://en.wikipedia.org/wiki/Chess"></iframe>
 </section>
 
 <section id="page-social" class="hidden">
@@ -139,6 +171,17 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
    <div style="display:flex;gap:8px;margin-top:10px"><input id="msgInput" placeholder="Type a message…"><button class="btn" id="sendBtn">Send</button></div>
    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="voiceBtn">📞 Voice call</button><button class="btn" id="videoBtn">📹 Video call</button></div>
    <div id="callBox" class="hidden" style="margin-top:14px;text-align:center"><video id="localVideo" autoplay playsinline muted></video><p id="callStatus" style="margin:8px 0;color:#a5b4fc"></p><button class="ghost" id="endCallBtn">End call</button></div>
+   <hr style="border-color:#ffffff1a;margin:18px 0">
+   <h3>🎥 Group Meeting (real-time)</h3>
+   <p style="color:#c7d2fe;font-size:13px;margin:6px 0">Create a meeting and share the code, or join with a friend's code. Everyone with the code joins the same live call — camera, mic and voice.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+    <button class="btn" id="createMeetingBtn">➕ Create meeting</button>
+    <input id="joinCode" placeholder="Enter meeting code" style="flex:1;min-width:160px;text-transform:uppercase">
+    <button class="btn" id="joinMeetingBtn">Join →</button>
+    <button class="ghost hidden" id="leaveMeetingBtn">Leave meeting</button>
+   </div>
+   <p id="meetingStatus" style="color:#a5b4fc;margin-top:10px"></p>
+   <div class="meetGrid" id="meetGrid"></div>
   </div>
  </div>
 </section>
@@ -176,6 +219,18 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
 </section>
 </main></div>
 
+<!-- MUSIC PLAYER -->
+<div id="musicBar" class="hidden">
+ <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
+  <button class="btn" id="musicPlay" style="padding:9px 15px">▶</button>
+  <div style="min-width:130px"><b id="musicTitle" style="font-size:14px">🎵 Chill Loops</b><div id="musicNow" style="font-size:12px;color:#a5b4fc">Pick a track &amp; press play</div></div>
+  <select id="musicTrack" style="max-width:190px">
+   <option value="0">🌙 Chill Loops</option><option value="1">🎮 Arcade Energy</option><option value="2">🚀 Space Drive</option><option value="3">🌿 Forest Calm</option><option value="4">🏙️ City Nights</option>
+  </select>
+  <input type="range" id="musicVol" min="0" max="100" value="60" style="width:110px">
+ </div>
+</div>
+
 <!-- GAME PLAYER -->
 <div id="player" class="modal hidden"><div class="sheet pop">
  <div style="display:flex;gap:10px;align-items:flex-start"><div><h2 id="pTitle"></h2><p id="pMeta" style="color:#a5b4fc"></p></div><div style="flex:1"></div><button class="ghost" id="closePlayerBtn">✕ Close</button></div>
@@ -211,11 +266,33 @@ function notify(title,body,withSound){if(settings.notifications!==false)pushNoti
 async function requestNotify(){sfx("click");if(!("Notification"in window)){toast("This browser has no notifications 😢");return;}try{const p=await Notification.requestPermission();if(p==="granted"){settings.notifications=true;store.set("settings",settings);applySettings();sfx("unlock");notify("🔔 Notifications on!","You'll get alerts for messages, calls and wins.",true);toast("Notifications enabled 🔔");}else{toast("Notifications blocked — allow them in your browser's site settings ⚠️");}}catch(e){toast("Could not enable notifications: "+e.message);}}
 function testSound(){audio();sfx("unlock");toast("🔊 Sound is on!");}
 
+/* ---------- CALCULATOR LOGIN ---------- */
+let calcExpr="";
+function calcShow(){const d=$("calcDisp");if(d)d.textContent=calcExpr||"0";}
+function calcPress(k){
+ sfx("click");
+ if(k==="C"){calcExpr="";calcShow();return;}
+ if(k==="back"){calcExpr=calcExpr.slice(0,-1);calcShow();return;}
+ if(k==="="){
+   const plain=calcExpr.replace(/[^\d.]/g,"");
+   const isCode=/^\d+$/.test(calcExpr)&&calcExpr.length<=6;
+   if(isCode){$("codeInput").value=calcExpr;unlock();return;}
+   try{const expr=calcExpr.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-");if(!/^[0-9+\-*/.%() ]+$/.test(expr))throw 0;const r=Function('"use strict";return('+expr+")")();if(typeof r!=="number"||!isFinite(r))throw 0;calcExpr=String(Math.round(r*100000)/100000);}catch(e){calcExpr="Error";const d=$("calcDisp");calcShow();sfx("error");setTimeout(()=>{calcExpr="";calcShow();},900);return;}
+   calcShow();return;}
+ if(calcExpr==="Error")calcExpr="";
+ if(/[+\-*/.%]/.test(k)){if(!calcExpr)return;calcExpr+=k;}
+ else calcExpr+=k;
+ if(calcExpr.length>18)calcExpr=calcExpr.slice(0,18);
+ calcShow();
+}
+document.querySelectorAll("#calcGrid .calcBtn").forEach(b=>b.addEventListener("click",()=>calcPress(b.dataset.k)));
+document.addEventListener("keydown",e=>{if(!$("loginPage").classList.contains("hidden")){if(/^[0-9.+\-*/%]$/.test(e.key))calcPress(e.key);else if(e.key==="Enter"){e.preventDefault();calcPress("=");}else if(e.key==="Backspace")calcPress("back");}});
+
 /* ---------- LOGIN (code only) ---------- */
 function unlock(){
  const v=($("codeInput").value||"").trim();
  const err=$("loginErr");
- if(v!=="4321"){sfx("error");err.innerHTML='<div class="err">❌ Wrong code — try <b>4321</b></div>';const box=$("loginForm");box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");$("codeInput").focus();return;}
+ if(v!=="4321"){sfx("error");err.innerHTML='<div class="err">❌ Wrong code. Enter the code on the calculator, then press <b>=</b>.</div>';const box=$("loginForm");box.classList.remove("shake");void box.offsetWidth;box.classList.add("shake");calcExpr="Error";calcShow();setTimeout(()=>{calcExpr="";calcShow();},800);return;}
  err.innerHTML="";sfx("unlock");
  profile.name=($("loginName").value||"").trim()||profile.name;
  const f=$("loginPhoto").files&&$("loginPhoto").files[0];
@@ -225,7 +302,7 @@ function unlock(){
 function enterApp(){
  try{
   store.set("profile",profile);
-  $("loginPage").classList.add("hidden");$("app").classList.remove("hidden");
+  $("loginPage").classList.add("hidden");$("app").classList.remove("hidden");$("musicBar").classList.remove("hidden");
   applyProfile();applySettings();renderGames();renderFriends();updateBell();
   if(settings.hud)toggleHUD(true);
   notify("🎮 Welcome, "+profile.name+"!","You unlocked 100+ games. Have fun!",true);
@@ -238,11 +315,22 @@ function showErr(e){const el=$("loginErr");if(el)el.innerHTML='<div class="err">
 function showPage(p){["games","browser","social","profile","settings"].forEach(x=>{const el=$("page-"+x);if(el)el.classList.toggle("hidden",x!==p);});document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));window.scrollTo({top:0,behavior:settings.motion?"auto":"smooth"});sfx("pop");}
 document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("navAvatar").addEventListener("click",()=>showPage("profile"));
-function goWeb(u){let v=u||$("urlBar").value.trim();if(!v)return;if(!/^https?:\/\//i.test(v))v="https://"+v;$("urlBar").value=v;$("webFrame").src=v;sfx("click");}
+let webHist=["https://en.wikipedia.org/wiki/Chess"],webIdx=0,webBookmarks=store.get("webBookmarks",[]);
+function normUrl(v){v=(v||"").trim();if(!v)return"";if(/^localhost(:\d+)?(\/|$)/i.test(v)||/^127\.0\.0\.1/.test(v))return(v.startsWith("http")?v:"http://"+v);if(!/^https?:\/\//i.test(v)){if(!/\s/.test(v)&&/^[^\s]+\.[a-z]{2,}(\/|$)/i.test(v))v="https://"+v;else return"https://duckduckgo.com/?q="+encodeURIComponent(v);}return v;}
+function setFrame(u){$("urlBar").value=u;$("webFrame").src=u;}
+function goWeb(u,push){const v=normUrl(u||$("urlBar").value);if(!v)return;if(push!==false){webHist=webHist.slice(0,webIdx+1);webHist.push(v);webIdx++;}setFrame(v);sfx("click");}
 $("goWebBtn").addEventListener("click",()=>goWeb());
 $("urlBar").addEventListener("keydown",e=>{if(e.key==="Enter")goWeb();});
 document.querySelectorAll("[data-url]").forEach(b=>b.addEventListener("click",()=>goWeb(b.dataset.url)));
-$("webExternal").addEventListener("click",()=>{let v=$("urlBar").value.trim();if(!/^https?:\/\//i.test(v))v="https://"+v;window.open(v,"_blank");});
+$("webExternal").addEventListener("click",()=>{window.open(normUrl($("urlBar").value),"_blank");});
+$("webBack").addEventListener("click",()=>{if(webIdx>0){webIdx--;setFrame(webHist[webIdx]);sfx("pop");}});
+$("webFwd").addEventListener("click",()=>{if(webIdx<webHist.length-1){webIdx++;setFrame(webHist[webIdx]);sfx("pop");}});
+$("webReload").addEventListener("click",()=>{const f=$("webFrame");const s=f.src;f.src="about:blank";setTimeout(()=>f.src=s,60);});
+$("webHome").addEventListener("click",()=>goWeb("https://en.wikipedia.org/wiki/Chess"));
+function renderBookmarks(){$("webBookmarks").innerHTML=webBookmarks.map((b,i)=>'<button class="ghost" data-b="'+i+'">★ '+esc(b)+' <span data-del="'+i+'" style="color:#f87171">✕</span></button>').join("");
+ document.querySelectorAll("[data-b]").forEach(el=>el.addEventListener("click",e=>{if(e.target.dataset&&e.target.dataset.del!==undefined&&e.target.dataset.del!==""){webBookmarks.splice(+e.target.dataset.del,1);store.set("webBookmarks",webBookmarks);renderBookmarks();return;}goWeb(webBookmarks[+el.dataset.b]);}));}
+$("webBookmark").addEventListener("click",()=>{const u=normUrl($("urlBar").value);if(u&&!webBookmarks.includes(u)){webBookmarks.unshift(u);store.set("webBookmarks",webBookmarks);renderBookmarks();toast("Bookmarked ★");sfx("message");}});
+renderBookmarks();
 
 /* ---------- CATALOG ---------- */
 const CATS=["All","Strategy","Puzzle","Arcade","Racing","Sports","Multiplayer","Classic"];
@@ -257,6 +345,9 @@ const NAMES={Strategy:["Go Master","Risk Commander","Empire Tactics","Card Kingd
 const ENG={Strategy:"chess",Puzzle:"memory",Arcade:"snake",Racing:"race",Sports:"pong",Multiplayer:"pong",Classic:"snake"};
 const EMO={Strategy:"♟️",Puzzle:"🧩",Arcade:"🕹️",Racing:"🏎️",Sports:"⚽",Multiplayer:"👥",Classic:"🎲"};
 Object.keys(NAMES).forEach(c=>NAMES[c].forEach(n=>G(n,c,EMO[c],ENG[c])));
+/* +100 more curated titles */
+const MORE={Strategy:["Chess Blitz","Chess Puzzle Rush","King's Indian Defense","Endgame Trainer","Knight Tour","Queen's Gambit Arena","Tower Blocks War","Card Castle Wars","Pixel Tank Command","Zombie Strategy Defense","Alien Invasion Tactics","Pirate Fleet Command","Viking Raiders","Samurai Empire","Dino War Command","Robot Army Tactics"],Puzzle:["Sudoku Daily Pro","Wordlefever","Crossword Quest","Block Dome","Hex Puzzle","Color Match 3","Jewel Quest","Gems Crush","Number Bonds","Tangram Master","Maze Runner Labyrinth","Hidden Object Manor","Spot the Difference","Brain Wave Trainer","Luminesce Patterns","Kawaii Match"],Arcade:["Neon Breaker","Sky Force Shooter","Meteor Storm","Robotron Blast","Pixel Platformer","Bounce King","Helix Jump","Stack Ball","Color Tunnel","Dodge & Weave","Lane Rush Runner","Galaxy Defender","Fruit Slice Frenzy","Bubble Galaxy","Laser Grid Defender","Turbo Tapper"],Racing:["Drift King Streets","Rally Dirt Rush","Kart Turbo Cup","Street Rod Drag","Offroad Mud Kings","Superbike Circuit","Hover Racer X","Truck Simulator Pro","Police Pursuit 5","Boat Wave Racer","Snow Drift League","Formula Star GP","Taxi City Rush","Monster Jam Crush","Neon Midnight Racers","Aero GP Sky League"],Sports:["Penalty Shootout","Hoop Dreams 3D","Tennis Ace Tour","Golf Island Pro","Boxing Night Champion","Skateboard Street","Ski Slalom Pro","Archery Master 3D","Bowling Strike Night","Table Tennis Clash","Volleyball Beach Pro","Wrestling Ring Stars","Fishing Derby Pro","Marathon Runner Dash","BMX Stunt Park"],Multiplayer:["Party Royale","Spaceship Crew","Rocket Cars Arena","Brawl Stars Mini","Io Slither Arena","Paper Wars IO","Tank IO Arena","Words Party Live","Draw Battle Live","Trivia Party Tonight","Pool Legends Live","Ludo Royal Multiplayer","Cards With Friends","Among Galaxy Crew","Fall Obstacle Party","Quiz Battle Duel"],Classic:["Tetris Championship","Classic Solitaire Pro","Hearts Royal","Spades Duel","Backgammon Master","Domino Clash","Mahjong Titan","Space Invaders Revenge","Asteroids Reloaded","Frogger Crossing","Donkey Climb Classic","Pac Maze Runner","Snake Revolution","Breakout Turbo","Galaga Sky Force","Frogger Road Rush","Mortal Arena Mini"]};
+Object.keys(MORE).forEach(c=>MORE[c].forEach(n=>G(n,c,EMO[c],ENG[c])));
 let cat="All";
 function renderCats(){$("cats").innerHTML=CATS.map(c=>'<button class="chip'+(c===cat?" on":"")+'" data-cat="'+c+'">'+c+'</button>').join("");document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{cat=b.dataset.cat;renderCats();renderGames();sfx("click");}));}
 function renderGames(){const q=($("search").value||"").toLowerCase();const list=RAW.map((g,i)=>({g:g,i:i})).filter(x=>(cat==="All"||x.g.c===cat)&&x.g.t.toLowerCase().includes(q));
@@ -535,6 +626,72 @@ $("voiceBtn").addEventListener("click",()=>startCall(false));
 $("videoBtn").addEventListener("click",()=>startCall(true));
 $("endCallBtn").addEventListener("click",()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}$("localVideo").srcObject=null;$("callBox").classList.add("hidden");sfx("error");toast("Call ended 📴");});
 
+/* ---------- GROUP MEETINGS (PeerJS real-time) ---------- */
+let peer=null,meetStream=null,meetConns={},meetCalls={},isHost=false,meetCode="";
+function meetTiles(id,stream,label){const g=$("meetGrid");let v=g.querySelector('[data-peer="'+id+'"]');if(!v){v=document.createElement("video");v.setAttribute("data-peer",id);v.autoplay=true;v.playsInline=true;v.muted=id==="me";const wrap=document.createElement("div");wrap.appendChild(v);const cap=document.createElement("div");cap.style.cssText="text-align:center;font-size:12px;color:#c7d2fe;margin-top:2px";cap.textContent=label||id;wrap.appendChild(cap);v._wrap=wrap;g.appendChild(wrap);}v.srcObject=stream;}
+function removeTile(id){const g=$("meetGrid");const v=g.querySelector('[data-peer="'+id+'"]');if(v&&v._wrap)v._wrap.remove();else if(v)v.remove();}
+async function getMedia(){if(meetStream)return meetStream;meetStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true});return meetStream;}
+function wirePeer(p){
+ p.on("call",call=>{getMedia().then(st=>{call.answer(st);call.on("stream",rs=>meetTiles(call.peer,rs,call.peer));meetCalls[call.peer]=call;}).catch(e=>{$("meetingStatus").textContent="Camera/mic blocked: "+e.message;});});
+ p.on("connection",conn=>{meetConns[conn.peer]=conn;conn.on("data",d=>handleMeetData(conn.peer,d));conn.on("close",()=>removePeer(conn.peer));});
+ p.on("disconnected",()=>{try{p.reconnect();}catch(e){}});
+}
+function removePeer(id){removeTile(id);delete meetCalls[id];delete meetConns[id];}
+function callPeer(id){if(!peer||!meetStream||id===peer.id||meetCalls[id])return;try{const c=peer.call(id,meetStream);meetCalls[id]=c;c.on("stream",rs=>meetTiles(id,rs,id));c.on("close",()=>removePeer(id));}catch(e){}}
+function handleMeetData(from,d){
+ if(!d||!d.type)return;
+ if(d.type==="hello"&&isHost){
+   meetConns[from]=meetConns[from]||null;
+   const others=Object.keys(meetConns).filter(x=>x!==from&&x!==peer.id);
+   const conn=peer.connect(from,{reliable:true});meetConns[from]=conn;attachConn(conn);
+   setTimeout(()=>{try{conn.send({type:"list",ids:others});}catch(e){}},400);
+   others.forEach(x=>{const oc=meetConns[x];if(oc){try{oc.send({type:"join",id:from});}catch(e){}}});
+   setTimeout(()=>callPeer(from),500);
+ }
+ if(d.type==="list"&&(d.ids||[]).forEach(id=>setTimeout(()=>callPeer(id),300))){}
+ if(d.type==="join")setTimeout(()=>callPeer(d.id),300);
+}
+function attachConn(conn){conn.on("data",d=>handleMeetData(conn.peer,d));conn.on("close",()=>removePeer(conn.peer));}
+async function startMeeting(code,host){
+ try{
+  $("meetingStatus").textContent="Starting camera/mic…";
+  await getMedia();meetTiles("me",meetStream,"You ("+(profile.name||"Player")+")");
+  meetCode=code;isHost=host;
+  const id=host?("nexusplay-"+code):undefined;
+  peer=host?new Peer(id):new Peer();
+  peer.on("open",myId=>{
+    $("meetingStatus").innerHTML=(host?"✅ Meeting created! Share code: <b style=\"color:#fff;font-size:18px\">"+esc(code)+"</b>":"✅ Joining meeting <b style=\"color:#fff\">"+esc(code)+"</b>…");
+    $("leaveMeetingBtn").classList.remove("hidden");sfx("unlock");notify("🎥 Meeting "+(host?"created":"joined"),"Code: "+code,true);
+    if(!host){const conn=peer.connect("nexusplay-"+code,{reliable:true});meetConns["nexusplay-"+code]=conn;attachConn(conn);conn.on("open",()=>{try{conn.send({type:"hello",id:myId});}catch(e){}});setTimeout(()=>{try{conn.send({type:"hello",id:myId});callPeer("nexusplay-"+code);}catch(e){}},700);}
+  });
+  peer.on("error",e=>{$("meetingStatus").textContent="⚠️ "+(e.type==="unavailable-id"?"That code is already in use — create a new one.":"Connection error: "+e.type+" — check the code and your internet.");sfx("error");});
+  wirePeer(peer);
+ }catch(e){$("meetingStatus").textContent="⚠️ Could not start: "+e.message+" (camera/mic permission needed)";sfx("error");}
+}
+$("createMeetingBtn").addEventListener("click",()=>{const code=Math.random().toString(36).slice(2,8).toUpperCase();$("joinCode").value=code;startMeeting(code,true);});
+$("joinMeetingBtn").addEventListener("click",()=>{const code=($("joinCode").value||"").trim().toUpperCase();if(code.length<3){toast("Enter a meeting code first");return;}startMeeting(code,false);});
+$("leaveMeetingBtn").addEventListener("click",()=>{Object.values(meetCalls).forEach(c=>{try{c.close()}catch(e){}});if(peer){try{peer.destroy()}catch(e){}}peer=null;meetConns={};meetCalls={};$("meetGrid").innerHTML="";$("meetingStatus").textContent="You left the meeting 👋";$("leaveMeetingBtn").classList.add("hidden");if(meetStream){/* keep camera for next call */}toast("Left meeting");});
+
+/* ---------- MUSIC (generated loops, Web Audio) ---------- */
+const TRACKS=[
+ {name:"🎵 Chill Loops",tempo:92,roots:[220,174.61,261.63,196],wave:"sine"},
+ {name:"🎮 Arcade Energy",tempo:132,roots:[261.63,220,329.63,392],wave:"square"},
+ {name:"🚀 Space Drive",tempo:112,roots:[196,196,146.83,220],wave:"sawtooth"},
+ {name:"🌿 Forest Calm",tempo:76,roots:[174.61,220,261.63,196],wave:"sine"},
+ {name:"🏙️ City Nights",tempo:100,roots:[146.83,174.61,196,220],wave:"triangle"}];
+let musicTimer=null,musicStep=0,musicOn=false;
+function musicNote(f,delay,dur,type,vol){if(!musicOn)return;const a=audio();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;o.type=type;o.frequency.value=f;const v=(+$("musicVol").value/100)*vol;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur);}catch(e){}}
+function musicTick(){const tr=TRACKS[+$("musicTrack").value||0];const bar=(musicStep/8)|0,root=tr.roots[bar%tr.roots.length];const s=musicStep%8;
+ if(s%2===0)musicNote(root,0,.34,tr.wave,.16);
+ const arp=[1,1.25,1.5,2,1.5,1.25,1.5,2][s];musicNote(root*arp,0,.2,tr.wave,.07);
+ if(s===4)musicNote(root*2,.02,.3,tr.wave,.09);
+ musicStep++;}
+function musicToggle(){audio();musicOn=!musicOn;$("musicPlay").textContent=musicOn?"⏸":"▶";const tr=TRACKS[+$("musicTrack").value||0];
+ if(musicOn){$("musicNow").textContent="Now playing: "+tr.name;$("musicTitle").textContent=tr.name;clearInterval(musicTimer);musicTimer=setInterval(musicTick,60000/tr.tempo/2);musicTick();sfx("pop");}
+ else{clearInterval(musicTimer);$("musicNow").textContent="Paused — press ▶ to resume";}}
+$("musicPlay").addEventListener("click",musicToggle);
+$("musicTrack").addEventListener("change",()=>{const tr=TRACKS[+$("musicTrack").value||0];$("musicTitle").textContent=tr.name;if(musicOn){clearInterval(musicTimer);musicTimer=setInterval(musicTick,60000/tr.tempo/2);}$("musicNow").textContent=musicOn?"Now playing: "+tr.name:"Pick a track & press play";});
+
 /* ---------- WIRING ---------- */
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();unlock();});
 $("btnNotifyLogin").addEventListener("click",requestNotify);
@@ -544,6 +701,6 @@ $("notifClear").addEventListener("click",()=>{notifications=[];store.set("notifi
 $("notifEnable").addEventListener("click",requestNotify);
 document.addEventListener("click",e=>{const p=$("notifPanel");if(p&&!p.classList.contains("hidden")&&!e.target.closest("#notifPanel")&&!e.target.closest("#bellBtn"))p.classList.add("hidden");});
 renderCats();applyProfile();
-if(location.hash==="#test"){setTimeout(()=>{$("codeInput").value="4321";unlock();},300);}
+/* (test hook removed) */
 </script>
 </body></html>
