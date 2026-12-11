@@ -56,27 +56,18 @@ label{font-weight:800;font-size:13px;color:#c7d2fe;display:block;margin:12px 0 6
 <!-- LOGIN / LEARNING GATE -->
 <section id="loginPage" class="wrap">
  <div style="text-align:center;padding:30px 0 10px"><div style="font-size:26px;font-weight:900">✦ NEXUS <span class="grad">PLAY</span></div>
- <h1 style="font-size:clamp(34px,6vw,62px);margin-top:14px">Learn first.<br><span class="grad">Then play 100+ games.</span></h1>
- <p style="color:#c7d2fe;margin:12px auto;max-width:620px">No slop. Curated, playable games — chess, puzzles, racing, strategy and more — unlocked after a short learning session.</p></div>
- <div class="card" style="max-width:760px;margin:18px auto">
+ <h1 style="font-size:clamp(34px,6vw,62px);margin-top:14px">Enter the code.<br><span class="grad">Then play 100+ games.</span></h1>
+ <p style="color:#c7d2fe;margin:12px auto;max-width:620px">No lessons needed — just your name, a photo, the 4-digit code, and you're in. No slop, all playable.</p></div>
+ <div class="card" style="max-width:520px;margin:18px auto">
   <label>Player name</label><input id="loginName" placeholder="e.g. AlexGamer" value="">
-  <label>Choose a photo</label><input type="file" id="loginPhoto" accept="image/*">
-  <div class="progress" style="margin-top:16px"><i id="learnBar" style="width:0%"></i></div>
-  <p id="learnStatus" style="color:#a5b4fc;margin:8px 0 4px">Learning progress: 0% — complete all 3 sections to reveal the code box.</p>
+  <label>Choose a photo (optional)</label><input type="file" id="loginPhoto" accept="image/*">
  </div>
- <div class="columns" style="max-width:1100px;margin:auto">
-  <div class="card"><h2>✈️ Reading — Planes</h2><p style="line-height:1.65;color:#e0e7ff;margin:10px 0">Airplanes fly because their wings are shaped to bend air downward. As air rushes over the curved top of a wing, pressure above the wing drops, lifting the plane. Pilots control pitch, roll and yaw with elevators, ailerons and rudders. Jet engines squeeze air, mix it with fuel, burn it, and blast it out the back — pushing the aircraft forward. Modern planes also use fly-by-wire computers, GPS and autopilot to fly safely through weather thousands of metres above Earth.</p>
-  <label>Question: Why does lift happen?</label><select id="qPlane"><option value="">Choose…</option><option>Air over the curved wing creates lower pressure above it</option><option>Planes are lighter than air</option><option>Wings flap like birds</option></select>
-  <button class="btn" style="margin-top:12px" onclick="checkLearn('plane')">Check Reading</button> <span id="rPlane"></span></div>
-  <div class="card"><h2>🔢 Math — Algebra</h2><p style="line-height:1.65;color:#e0e7ff;margin:10px 0">In algebra we solve for an unknown <b>x</b>. Whatever you do to one side of an equation, do to the other side. Example: <span class="kbd">3x + 5 = 20</span> → subtract 5 → <span class="kbd">3x = 15</span> → divide by 3 → <span class="kbd">x = 5</span>. Always check by substituting your answer back in.</p>
-  <label>Solve: 4x − 6 = 18. What is x?</label><input id="qAlg" placeholder="Type just the number"><button class="btn" style="margin-top:12px" onclick="checkLearn('alg')">Check Algebra</button> <span id="rAlg"></span></div>
-  <div class="card"><h2>🧪 Science — Matter & Energy</h2><p style="line-height:1.65;color:#e0e7ff;margin:10px 0">Matter is anything with mass that takes up space — solids, liquids and gases. Energy makes matter move and change: heat can melt ice into liquid water, and more heat can boil it into gas. Chemical reactions rearrange atoms into new substances and often release or absorb energy. Plants turn sunlight energy into food by photosynthesis, powering nearly all life on Earth.</p>
-  <label>Question: Ice melting into water is…</label><select id="qSci"><option value="">Choose…</option><option>An energy-driven change of state</option><option>Atoms disappearing</option><option>Only possible in space</option></select>
-  <button class="btn" style="margin-top:12px" onclick="checkLearn('sci')">Check Science</button> <span id="rSci"></span></div>
-  <div class="card" id="codeCard"><h2>🔐 Enter Unlock Code</h2><p style="color:#c7d2fe;margin:8px 0">Complete all 3 sections, then enter the 4-digit code to open the full game library.</p>
-  <input id="codeInput" maxlength="4" inputmode="numeric" placeholder="••••" style="font-size:26px;text-align:center;letter-spacing:10px">
+ <div style="max-width:520px;margin:auto">
+  <div class="card" id="codeCard"><h2>🔐 Enter Unlock Code</h2><p style="color:#c7d2fe;margin:8px 0">Type the 4-digit code to open the full game library.</p>
+  <input id="codeInput" maxlength="4" inputmode="numeric" placeholder="••••" style="font-size:26px;text-align:center;letter-spacing:10px" onkeydown="if(event.key==='Enter')unlock()">
   <button class="btn" style="width:100%;margin-top:14px" onclick="unlock()">Unlock 100+ Games →</button>
-  <p style="font-size:12px;color:#94a3b8;margin-top:10px">Hint for the owner/testing: the code is the one given in your brief — <b>4321</b>.</p></div>
+  <div style="display:flex;gap:8px;margin-top:12px"><button class="ghost" style="flex:1" onclick="requestNotify()">🔔 Enable notifications</button><button class="ghost" style="flex:1" onclick="testSound()">🔊 Test sound</button></div>
+  <p style="font-size:12px;color:#94a3b8;margin-top:10px">Code: <b>4321</b></p></div>
  </div>
 </section>
 
@@ -88,6 +79,8 @@ label{font-weight:800;font-size:13px;color:#c7d2fe;display:block;margin:12px 0 6
 <button class="navbtn" data-page="social" onclick="showPage('social')">💬 Messages & Calls</button>
 <button class="navbtn" data-page="profile" onclick="showPage('profile')">👤 Profile</button>
 <button class="navbtn" data-page="settings" onclick="showPage('settings')">⚙️ Settings</button>
+<button id="bellBtn" class="navbtn" style="position:relative;font-size:20px" onclick="toggleNotifs()" title="Notifications">🔔<span id="bellDot" style="display:none;position:absolute;top:2px;right:2px;background:#ef4444;color:#fff;font-size:11px;width:19px;height:19px;border-radius:50%;align-items:center;justify-content:center;font-weight:900">0</span></button>
+<div id="notifPanel" class="hidden" style="position:fixed;right:16px;top:66px;width:min(360px,92vw);z-index:250;background:#12102be8;border:1px solid #ffffff2b;border-radius:18px;padding:14px;backdrop-filter:blur(14px)"><div style="display:flex"><b>🔔 Notifications</b><div style="flex:1"></div><button class="ghost" style="padding:4px 10px" onclick="notifications=[];store.set('notifications',[]);renderNotifs()">Clear</button></div><div id="notifList" style="max-height:340px;overflow:auto;margin-top:8px"></div><button class="btn" style="width:100%;margin-top:10px" onclick="requestNotify()">Enable browser notifications</button></div>
 <img id="navAvatar" class="avatar" onclick="showPage('profile')" alt="avatar"></nav>
 
 <main class="wrap">
@@ -130,7 +123,9 @@ label{font-weight:800;font-size:13px;color:#c7d2fe;display:block;margin:12px 0 6
  <h1 style="font-size:36px;margin-bottom:12px">⚙️ Settings</h1><div class="card" style="max-width:680px">
  <div class="toggle"><div><b>UI Screen overlay</b><div style="color:#94a3b8;font-size:13px">Floating HUD with clock, your name, quick-jump to games</div></div><div class="switch" id="swHud" onclick="toggleSetting('hud',this)"></div></div>
  <div class="toggle"><div><b>Reduced motion</b><div style="color:#94a3b8;font-size:13px">Calmer animations</div></div><div class="switch" id="swMotion" onclick="toggleSetting('motion',this)"></div></div>
- <div class="toggle"><div><b>Sound effects</b><div style="color:#94a3b8;font-size:13px">Beeps in games (Web Audio)</div></div><div class="switch on" id="swSound" onclick="toggleSetting('sound',this)"></div></div>
+ <div class="toggle"><div><b>Sound effects</b><div style="color:#94a3b8;font-size:13px">Unlock jingle, clicks, wins, messages &amp; calls</div></div><div class="switch on" id="swSound" onclick="toggleSetting('sound',this)"></div></div>
+ <div class="toggle"><div><b>Notifications</b><div style="color:#94a3b8;font-size:13px">In-app bell + browser alerts for messages, calls &amp; wins</div></div><div class="switch on" id="swNotif" onclick="toggleSetting('notifications',this);if(settings.notifications)requestNotify()"></div></div>
+ <button class="ghost" style="margin-top:12px" onclick="testSound()">🔊 Test sound</button> <button class="ghost" style="margin-top:12px" onclick="notify('Test notification','🔔 Notifications are working!',true)">🔔 Send test notification</button>
  <label>Global theme tint</label><select id="themeSel" onchange="setTheme(this.value)"><option value="">Purple / Cyan / Pink (default)</option><option value="linear-gradient(135deg,#f59e0b,#ef4444),#451a03">Sunset Fire</option><option value="linear-gradient(135deg,#22c55e,#0ea5e9),#052e16">Forest Ocean</option><option value="linear-gradient(135deg,#eab308,#a855f7),#422006">Gold Royalty</option></select>
  <button class="ghost" style="margin-top:16px" onclick="if(confirm('Log out and return to the learning page?'))location.reload()">Log out</button>
  </div>
@@ -147,25 +142,31 @@ label{font-weight:800;font-size:13px;color:#c7d2fe;display:block;margin:12px 0 6
 
 <script>
 const $=id=>document.getElementById(id), store={get(k,d){try{return JSON.parse(localStorage.getItem('nexus_'+k))??d}catch(e){return d}},set(k,v){localStorage.setItem('nexus_'+k,JSON.stringify(v))}};
-let settings=Object.assign({hud:false,motion:false,sound:true,theme:''},store.get('settings',{}));
+let settings=Object.assign({hud:false,motion:false,sound:true,notifications:true,theme:''},store.get('settings',{}));if(settings.notifications===undefined)settings.notifications=true;
 let profile=Object.assign({name:'Player',photo:'',bio:'',status:'🎮 Online — looking for a match',c1:'#8b5cf6',c2:'#06b6d4',c3:'#ec4899',wins:0,played:0},store.get('profile',{}));
 let learned=store.get('learned',{}), currentFriend=null, mode='bot', currentGame=null, raf=null, keys={};
-function toast(t){let e=$('toast');e.textContent=t;e.classList.remove('hidden');setTimeout(()=>e.classList.add('hidden'),2600)}
-function beep(f=600,d=.08){if(!settings.sound)return;try{let a=new(window.AudioContext)(),o=a.createOscillator(),g=a.createGain();o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(a.destination);o.start();o.stop(a.currentTime+d)}catch(e){}}
+let audioCtx=null, notifications=store.get('notifications',[]), unread=0;
+function ensureAudio(){if(!audioCtx)try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); return audioCtx}
+function tone(f,t=0,d=.12,type='sine',v=.16){let a=ensureAudio();if(!a||!settings.sound)return;let o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,a.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,a.currentTime+t+d);o.connect(g);g.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+d)}
+function beep(f=600,d=.08){tone(f,0,d,'sine',.14)}
+function sfx(name){if(!settings.sound)return;({click:()=>tone(650,0,.07,'sine',.12),unlock:()=>{[523,659,784,1047].forEach((f,i)=>tone(f,i*.09,.16,'triangle',.16))},win:()=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.1,.2,'triangle',.16))},lose:()=>{[400,300,200].forEach((f,i)=>tone(f,i*.12,.18,'sawtooth',.08))},error:()=>{tone(180,0,.15,'square',.12);tone(160,.12,.18,'square',.12)},message:()=>{tone(880,0,.09,'sine',.14);tone(1175,.09,.12,'sine',.14)},call:()=>{[440,440,440].forEach((f,i)=>tone(f,i*.22,.15,'sine',.12))},pop:()=>tone(900,0,.06,'triangle',.12)}[name]?.())}
+function testSound(){sfx('unlock');toast('🔊 Sound on! Unlock jingle played');notify('Sound test','🔊 Sound effects are working!',true)}
+function pushNotification(title,body){notifications.unshift({title,body,time:Date.now()});notifications=notifications.slice(0,30);store.set('notifications',notifications);unread++;updateBell()}
+function notify(title,body,soundIt){if(settings.notifications!==false)pushNotification(title,body);if(document.hidden||true){try{if(settings.notifications&&'Notification'in window&&Notification.permission==='granted')new Notification(title,{body,icon:profile.photo||undefined})}catch(e){}} if(soundIt)sfx('message')}
+function toast(t){let e=$('toast');e.textContent=t;e.classList.remove('hidden');sfx('click');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.add('hidden'),2800)}
+async function requestNotify(){if(!('Notification'in window))return toast('This browser doesn\'t support notifications');let p=await Notification.requestPermission();if(p==='granted'){settings.notifications=true;store.set('settings',settings);sfx('unlock');notify('🔔 Notifications on!','You\'ll get alerts for messages, calls and wins.',true);toast('Notifications enabled 🔔')}else toast('Notifications blocked in browser settings')}
+function updateBell(){let b=$('bellBtn'),dot=$('bellDot');if(!b)return;dot.textContent=unread;dot.style.display=unread?'flex':'none';renderNotifs()}
+function renderNotifs(){let el=$('notifList');if(!el)return;el.innerHTML=notifications.length?notifications.map(n=>`<div style="padding:10px;border-bottom:1px solid #ffffff1a"><b>${n.title}</b><div style="color:#c7d2fe">${n.body}</div><small style="color:#94a3b8">${new Date(n.time).toLocaleString()}</small></div>`).join(''):'<p style="color:#94a3b8;padding:10px">No notifications yet.</p>'}
+function toggleNotifs(){let p=$('notifPanel');p.classList.toggle('hidden');if(!p.classList.contains('hidden')){unread=0;updateBell();renderNotifs();sfx('pop')}}
+document.addEventListener('click',e=>{if(!e.target.closest||e.target.closest('button')||e.target.closest('.switch')||e.target.closest('.game')||e.target.closest('.cell')||e.target.closest('.friend')||e.target.closest('.chip'))return;sfx('click')},true);
 
-/* ---------- LEARNING GATE ---------- */
-function prog(){let n=['plane','alg','sci'].filter(k=>learned[k]).length;$('learnBar').style.width=(n/3*100)+'%';$('learnStatus').textContent=`Learning progress: ${n}/3 complete`+(n==3?' — code box unlocked! 🔓':'')}
-function checkLearn(k){let ok=false;
- if(k==='plane')ok=$('qPlane').value.startsWith('Air over');
- if(k==='alg')ok=parseFloat($('qAlg').value)===6;
- if(k==='sci')ok=$('qSci').value.startsWith('An energy');
- $( 'r'+(k==='plane'?'Plane':k==='alg'?'Alg':'Sci')).textContent=ok?' ✅ Done!':' ❌ Try again';$( 'r'+(k==='plane'?'Plane':k==='alg'?'Alg':'Sci')).style.color=ok?'#4ade80':'#f87171';
- if(ok){learned[k]=true;store.set('learned',learned);beep(880,.15);toast('Section complete! ⭐')} prog()}
-function unlock(){if(!learned.plane||!learned.alg||!learned.sci)return toast('Finish all 3 learning sections first 📚');
- if($('codeInput').value!=='4321')return toast('Wrong code ❌');
- profile.name=$('loginName').value.trim()||profile.name;let f=$('loginPhoto').files[0];
+/* ---------- CODE-ONLY GATE ---------- */
+function prog(){/* code-only: kept for compatibility */}
+function unlock(){ensureAudio();
+ if($('codeInput').value.trim()!=='4321'){sfx('error');$('codeInput').focus();return toast('Wrong code ❌ Try 4321')}
+ sfx('unlock');profile.name=$('loginName').value.trim()||profile.name;let f=$('loginPhoto').files[0];
  if(f){let r=new FileReader();r.onload=()=>{profile.photo=r.result;enterApp()};r.readAsDataURL(f)}else enterApp()}
-function enterApp(){store.set('profile',profile);$('loginPage').classList.add('hidden');$('app').classList.remove('hidden');applyProfile();applySettings();renderGames();renderFriends();if(settings.hud)toggleHUD(true);toast(`Welcome, ${profile.name}! 🎮`)}
+function enterApp(){store.set('profile',profile);$('loginPage').classList.add('hidden');$('app').classList.remove('hidden');applyProfile();applySettings();renderGames();renderFriends();updateBell();if(settings.hud)toggleHUD(true);notify(`Welcome, ${profile.name}! 🎮`,'You unlocked 100+ games. GG!',true);toast(`Welcome, ${profile.name}! 🎮`)}
 
 /* ---------- NAV / PAGES ---------- */
 function showPage(p){['games','browser','social','profile','settings'].forEach(x=>$('page-'+x).classList.toggle('hidden',x!==p));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===p));window.scrollTo({top:0})}
@@ -206,7 +207,7 @@ function openGame(idx,keep){currentGame=idx;let g=RAW[idx];$('pTitle').textConte
  let fn={chess:playChess,ttt:playTTT,mines:playMines,'2048':play2048,memory:playMemory,word:playWord,math:playMath,snake:playSnake,breakout:playBreakout,flappy:playFlappy,pong:playPong,aim:playAim,reaction:playReaction,typing:playTyping,simon:playSimon,race:playRace}[g.m]||playSnake;
  cancelAnimationFrame(raf);fn($('stage'))}
 function closePlayer(){$('player').classList.add('hidden');cancelAnimationFrame(raf);applyProfile()}
-function win(txt){$('pScore').textContent='🏆 '+txt;profile.wins++;store.set('profile',profile);beep(1000,.2);toast('Win recorded! 🏆')}
+function win(txt){$('pScore').textContent='🏆 '+txt;profile.wins++;store.set('profile',profile);sfx('win');notify('🏆 You won!',txt,true);toast('Win recorded! 🏆')}
 function score(t){$('pScore').textContent=t}
 function shareScore(){let t=`I scored on Nexus Play: ${$('pTitle').textContent} — ${$('pScore').textContent||'played!'}`;navigator.clipboard?.writeText(t);toast('Score copied — paste it to friends 💬')}
 function canvas(w,h){let c=document.createElement('canvas');c.width=w;c.height=h;c.className='gameCanvas';return c}
@@ -317,7 +318,7 @@ function applyProfile(){let ph=profile.photo||defaultPhoto();['navAvatar','profi
  $('hudUser').textContent=profile.name;$('ach').innerHTML=`🎮 Explorer — opened Nexus Play<br>🏆 ${profile.wins} win(s) recorded<br>♟️ Chess challenger — play Chess from the library${profile.wins>=5?'<br>👑 Champion — 5+ wins!':''}`}
 function saveProfile(){profile.name=$('setName').value.trim()||'Player';profile.bio=$('setBio').value;profile.status=$('setStatus').value;profile.c1=$('c1').value;profile.c2=$('c2').value;profile.c3=$('c3').value;
  let f=$('setPhoto').files[0];if(f){let r=new FileReader();r.onload=()=>{profile.photo=r.result;store.set('profile',profile);applyProfile();toast('Profile saved! ✨')};r.readAsDataURL(f)}else{store.set('profile',profile);applyProfile();toast('Profile saved! ✨')}}
-function applySettings(){$('swHud').classList.toggle('on',!!settings.hud);$('swMotion').classList.toggle('on',!!settings.motion);$('swSound').classList.toggle('on',!!settings.sound);document.body.style.setProperty('scroll-behavior',settings.motion?'auto':'smooth');if(settings.theme)setTheme(settings.theme,true)}
+function applySettings(){$('swHud').classList.toggle('on',!!settings.hud);$('swMotion').classList.toggle('on',!!settings.motion);$('swSound').classList.toggle('on',!!settings.sound);let sn=$('swNotif');if(sn)sn.classList.toggle('on',settings.notifications!==false);document.body.style.setProperty('scroll-behavior',settings.motion?'auto':'smooth');if(settings.theme)setTheme(settings.theme,true)}
 function toggleSetting(k,el){settings[k]=!settings[k];el.classList.toggle('on',settings[k]);store.set('settings',settings);if(k==='hud')toggleHUD(settings.hud);if(k==='motion')document.body.style.setProperty('scroll-behavior',settings.motion?'auto':'smooth');toast('Setting saved ⚙️')}
 function toggleHUD(force){let on=force!==undefined?force:$('hud').classList.contains('hidden');$('hud').classList.toggle('hidden',!on);if(on){settings.hud=true;$('swHud').classList.add('on')}else{settings.hud=false;let s=$('swHud');s&&s.classList.remove('on')}store.set('settings',settings)}
 function setTheme(v,silent){document.body.style.backgroundImage=v?(v.includes(',')?v.split(',')[0]+'),radial-gradient(circle at 50% 90%,#ffffff22,transparent)':''):( '');if(!silent){settings.theme=v;store.set('settings',settings)}}
@@ -331,11 +332,11 @@ function addFriend(){let n=$('newFriend').value.trim();if(!n)return;friends.push
 function openChat(i){currentFriend=friends[i].name;$('chatTitle').textContent='💬 '+currentFriend;renderFriends();drawChat()}
 function drawChat(){let ms=chats[currentFriend]||[];$('chatbox').innerHTML=ms.map(m=>`<div class="msg ${m.me?'me':''}">${m.t}</div>`).join('')||'<p style="color:#94a3b8;text-align:center">Say hi 👋</p>';$('chatbox').scrollTop=9999}
 function sendMsg(){let v=$('msgInput').value.trim();if(!v||!currentFriend)return;chats[currentFriend]=chats[currentFriend]||[];chats[currentFriend].push({t:v,me:true});$('msgInput').value='';drawChat();store.set('chats',chats);
- setTimeout(()=>{let replies=['Nice! 🎮','Let\'s play chess later ♟️','GG! That game was awesome','Did you beat your high score?','Check the new racing game 🏎️','📚 Study first, then games!'];chats[currentFriend].push({t:replies[Math.random()*replies.length|0],me:false});drawChat();store.set('chats',chats);beep(900)},900)}
+ setTimeout(()=>{let replies=['Nice! 🎮','Let\'s play chess later ♟️','GG! That game was awesome','Did you beat your high score?','Check the new racing game 🏎️','📚 Study first, then games!'];let txt=replies[Math.random()*replies.length|0];chats[currentFriend].push({t:txt,me:false});drawChat();store.set('chats',chats);notify('💬 '+currentFriend,txt,true)},900)}
 async function startCall(video){if(!currentFriend)return toast('Pick a friend first 💬');$('callBox').classList.remove('hidden');$('callStatus').textContent='Calling '+currentFriend+'…';
  try{stream=await navigator.mediaDevices.getUserMedia({audio:true,video});$('localVideo').srcObject=stream;$('callStatus').textContent=(video?'📹 Video':'📞 Voice')+' call with '+currentFriend+' — you\'re live! (Browser camera/mic permission used)'}
  catch(e){$('callStatus').textContent='Calling '+currentFriend+'… (camera/mic blocked or unavailable — call UI still works for demo) 🔊';}
- beep(700,.3);setTimeout(()=>{if(stream)$('callStatus').textContent='Connected with '+currentFriend+' 🎉'},1200)}
+ sfx('call');notify('📞 Calling '+currentFriend,'Call started',true);setTimeout(()=>{if(stream||true)$('callStatus').textContent='Connected with '+currentFriend+' 🎉'},1200)}
 function endCall(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('callBox').classList.add('hidden');toast('Call ended 📴')}
 
 /* avatar preview on login */
