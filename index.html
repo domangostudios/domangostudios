@@ -66,7 +66,16 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
 .err{background:#450a0a;color:#fecaca;border:1px solid #ef4444;border-radius:12px;padding:10px;margin-top:10px;font-size:13px}
 .ok{background:#052e16;color:#bbf7d0;border:1px solid #22c55e;border-radius:12px;padding:10px;margin-top:10px;font-size:13px}
 .calc{background:#0d0d1f;border:1px solid #ffffff24;border-radius:22px;padding:16px;margin-top:16px}
-#musicBar{position:fixed;left:50%;transform:translateX(-50%);bottom:12px;z-index:240;width:min(680px,96vw);background:#101024e8;border:1px solid #ffffff2c;border-radius:20px;padding:10px 14px;backdrop-filter:blur(16px);box-shadow:0 20px 50px #000a}
+#musicBar{position:static;width:100%;background:#101024;border:1px solid #ffffff2c;border-radius:20px;padding:18px;box-shadow:0 20px 50px #000a}
+.eqbars{display:flex;gap:5px;align-items:flex-end;height:54px;margin:16px 0}.eqbars i{flex:1;background:linear-gradient(180deg,#67e8f9,#8b5cf6,#ec4899);border-radius:6px 6px 0 0;height:20%;transition:height .18s}
+.callCtl{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.callCtl button.on{background:#ef4444!important;border-color:#ef4444}
+.tileWrap{position:relative;border-radius:16px;overflow:hidden;background:#111}
+.tileBtns{position:absolute;top:6px;right:6px;display:flex;gap:5px;z-index:3}
+.tileBtns button{background:#000b;color:#fff;border:1px solid #ffffff44;border-radius:999px;padding:4px 9px;font-size:12px;font-weight:800;cursor:pointer}
+details.lesson{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:16px;padding:14px;margin-top:10px}
+details.lesson summary{cursor:pointer;font-weight:900;font-size:16px}
+details.lesson p{color:#e0e7ff;line-height:1.65;margin-top:8px;font-size:14px}
 #musicBar select{width:auto}
 .meetGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
 .meetGrid video{width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -103,6 +112,16 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
   <div id="lessonOut"></div>
  </div>
 
+ <div class="card" style="margin-top:16px">
+  <h3>📚 Lessons to read</h3><p style="color:#c7d2fe;font-size:13px;margin-top:6px">Read any of these — no answers needed. When you're ready, press Done to unlock the calculator.</p>
+  <details class="lesson"><summary>🔢 Algebra the easy way</summary><p>Algebra is just arithmetic with an unknown (usually <b>x</b>). Golden rule: keep both sides balanced.<br><br>• <b>One step:</b> x + 7 = 12 → subtract 7 → x = 5.<br>• <b>Two steps:</b> 3x − 2 = 10 → add 2 → 3x = 12 → divide by 3 → x = 4.<br>• <b>Brackets:</b> 2(x + 3) = 14 → 2x + 6 = 14 → 2x = 8 → x = 4.<br>• <b>Negatives:</b> −x = 9 → x = −9.<br>Check by swapping x back into the original equation. You can also use the calculator below to test your sums — type any sum and press <b>=</b>.</p></details>
+  <details class="lesson"><summary>🍰 Easy math: fractions, decimals &amp; percents</summary><p>• <b>Fractions</b> are parts of a whole: 1/2 + 1/4 = 3/4. To add fractions, get the same bottom number first (common denominator), then add the tops.<br>• <b>Decimals</b> are fractions written with a point: 0.5 = 1/2, 0.25 = 1/4, 1.5 = 3/2.<br>• <b>Percents</b> mean "out of 100": 50% = 0.5, 25% of 80 = 20 (80 × 0.25).<br>• <b>Order of operations:</b> brackets → powers → × ÷ → + −. So 2 + 3 × 4 = 14, not 20!<br>• <b>Angles:</b> a straight line is 180°, a right angle is 90°, a full turn is 360°.</p></details>
+  <details class="lesson"><summary>🌋 Science: natural disasters</summary><p><b>Earthquakes</b> happen when rocks underground suddenly crack along a fault, sending shockwaves that shake buildings. Seismometers measure them on the Richter scale.<br><br><b>Volcanoes</b> erupt when hot magma rises, building pressure until it bursts out as lava, ash and gas — which can also trigger lahars (muddy flows) and pyroclastic flows.<br><br><b>Tsunamis</b> are giant ocean waves usually caused by undersea earthquakes. They travel fast in deep water and grow huge near shore.<br><br><b>Hurricanes / typhoons</b> are spinning storms over warm oceans. They bring extreme winds, heavy rain and storm surge flooding.<br><br><b>Floods</b> occur when rivers overflow or rain falls faster than ground can absorb it. <b>Wildfires</b> spread fast in hot, dry, windy weather. <b>Droughts</b> are long periods with little rain.<br><br>Safety basics for all of them: know your local warnings, have an emergency kit (water, food, torch, medicines), a family meeting point, and never drive through floodwater.</p></details>
+  <details class="lesson"><summary>✈️ Reading: how airplanes fly</summary><p>Airplanes stay up because their wings are curved on top and flatter underneath. As air speeds over the top, pressure drops and the wing is lifted — that's <b>lift</b>. The engines push the plane forward (<b>thrust</b>), gravity pulls it down, and air resistance drags it back. Pilots balance these four forces. Elevators tilt the nose up or down, ailerons roll the wings, and the rudder keeps the nose pointing straight. Modern jets fly themselves much of the time with autopilot, GPS and computers watching thousands of sensors every second.</p></details>
+  <details class="lesson"><summary>🌋 Science: weather &amp; climate basics</summary><p>The Sun heats the Earth unevenly, which moves air and water around our planet. Warm air rises and cools, water vapour condenses into clouds, and rain falls. The water cycle — evaporation, condensation, precipitation, collection — keeps water moving forever. Climate is the long-term pattern of weather in a place; weather is what's happening today. Mountains, oceans and forests all change local climate, which is why one valley can be rainy while the next is dry.</p></details>
+  <button class="btn" id="lessonsDoneBtn" style="width:100%;margin-top:14px">✓ Done reading — unlock calculator</button>
+ </div>
+
  <div class="calc" id="calcCard" style="opacity:.45;pointer-events:none">
   <div class="calcDisp" id="calcDisp">0</div>
   <div class="calcGrid" id="calcGrid">
@@ -112,7 +131,7 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
    <button type="button" class="calcBtn" data-k="1">1</button><button type="button" class="calcBtn" data-k="2">2</button><button type="button" class="calcBtn" data-k="3">3</button><button type="button" class="calcBtn op" data-k="+">+</button>
    <button type="button" class="calcBtn" data-k="00">00</button><button type="button" class="calcBtn" data-k="0">0</button><button type="button" class="calcBtn" data-k=".">.</button><button type="button" class="calcBtn eq" data-k="=">=</button>
   </div>
-  <p style="font-size:12px;color:#94a3b8;margin-top:10px;text-align:center">Calculator locked until the math lesson is passed. Then enter the code and press <b>=</b>.</p>
+  <p style="font-size:12px;color:#94a3b8;margin-top:10px;text-align:center">Read the lessons above, press <b>Done reading</b>, then enter the code and press <b>=</b> — or use it as a normal calculator.</p>
   <div id="loginErr"></div>
  </div>
 </div></section>
@@ -122,6 +141,7 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
 <nav><div class="logo">✦ NEXUS <span class="grad">PLAY</span></div><div class="sp"></div>
  <button class="navbtn active" data-page="games">🎮 Games</button>
  <button class="navbtn" data-page="browser">🌐 Browser</button>
+ <button class="navbtn" data-page="music">🎵 Music</button>
  <button class="navbtn" data-page="social">💬 Messages &amp; Calls</button>
  <button class="navbtn" data-page="profile">👤 Profile</button>
  <button class="navbtn" data-page="settings">⚙️ Settings</button>
@@ -145,7 +165,7 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
 
 <section id="page-browser" class="hidden">
  <h1 style="font-size:36px">🌐 Web Browser</h1>
- <p style="color:#c7d2fe;margin:8px 0">Nothing is blocked by us — the address bar goes anywhere. If a site itself refuses to be embedded (Google, YouTube logins, most social apps do this on *their* end), hit **↗ Open in new tab** and it opens normally.</p>
+ <p style="color:#c7d2fe;margin:8px 0">Search or type any normal website. Safe-search is on and a filter blocks adult/harmful searches. If a site itself refuses to be embedded (Google, YouTube logins do this on *their* end), hit **↗ Open in new tab** and it opens normally.</p>
  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0;align-items:center">
   <button class="ghost" id="webBack">←</button><button class="ghost" id="webFwd">→</button><button class="ghost" id="webReload">⟳</button><button class="ghost" id="webHome">⌂</button>
   <input id="urlBar" style="flex:1;min-width:220px" value="https://en.wikipedia.org/wiki/Chess">
@@ -187,6 +207,17 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
     <button class="ghost hidden" id="leaveMeetingBtn">Leave</button>
    </div>
    <p id="meetingStatus" style="color:#a5b4fc;margin-top:10px"></p>
+   <div class="callCtl" id="meetControls">
+    <button class="ghost" id="meetMuteBtn">🎙️ Mute me</button>
+    <button class="ghost" id="meetCamBtn">📷 Hide camera</button>
+    <button class="ghost" id="meetDeafenBtn">🙉 Deafen</button>
+    <button class="ghost" id="meetShareBtn">🖥️ Share screen</button>
+    <select id="callBg" style="width:auto;max-width:210px">
+     <option value="">🖼️ Call background: none</option>
+     <option value="beach">🏖️ Beach</option><option value="space">🚀 Space</option><option value="forest">🌲 Forest</option><option value="sunset">🌅 Sunset</option><option value="galaxy">🌌 Galaxy</option>
+    </select>
+   </div>
+   <p style="font-size:12px;color:#94a3b8;margin-top:6px">On any person's video tile, use 🔇 to mute just them or 🙈 to hide just their camera. Deafen mutes your mic and everyone's sound for you.</p>
    <div class="meetGrid" id="meetGrid"></div>
   </div>
  </div>
@@ -213,6 +244,23 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
  </div>
 </section>
 
+<section id="page-music" class="hidden">
+ <h1 style="font-size:36px;margin-bottom:12px">🎵 Music Player</h1>
+ <div class="card" style="max-width:760px">
+  <div id="musicBar">
+   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <button class="btn" id="musicPlay" style="padding:12px 20px;font-size:18px">▶</button>
+    <div style="min-width:160px"><b id="musicTitle" style="font-size:17px">🎵 Chill Loops</b><div id="musicNow" style="font-size:13px;color:#a5b4fc">Pick a track &amp; press play</div></div>
+    <input type="range" id="musicVol" min="0" max="100" value="60" style="width:150px">
+   </div>
+   <div class="eqbars" id="eqBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   <label>Choose a track</label>
+   <div id="trackList" style="display:grid;gap:8px"></div>
+   <p style="color:#94a3b8;font-size:13px;margin-top:12px">Tracks are generated live in your browser (Web Audio) — no downloads, works offline after load. Volume in Settings → Sound must be on.</p>
+  </div>
+ </div>
+</section>
+
 <section id="page-settings" class="hidden">
  <h1 style="font-size:36px;margin-bottom:12px">⚙️ Settings</h1>
  <div class="card" style="max-width:720px">
@@ -234,15 +282,6 @@ video{width:min(520px,100%);border-radius:18px;background:#111}
  </div>
 </section>
 </main></div>
-
-<div id="musicBar" class="hidden">
- <div style="display:flex;gap:9px;align-items:center;flex-wrap:wrap">
-  <button class="btn" id="musicPlay" style="padding:9px 15px">▶</button>
-  <div style="min-width:130px"><b id="musicTitle" style="font-size:14px">🎵 Chill Loops</b><div id="musicNow" style="font-size:12px;color:#a5b4fc">Pick a track &amp; press play</div></div>
-  <select id="musicTrack" style="max-width:190px"><option value="0">🌙 Chill Loops</option><option value="1">🎮 Arcade Energy</option><option value="2">🚀 Space Drive</option><option value="3">🌿 Forest Calm</option><option value="4">🏙️ City Nights</option></select>
-  <input type="range" id="musicVol" min="0" max="100" value="60" style="width:110px">
- </div>
-</div>
 
 <div id="player" class="modal hidden"><div class="sheet pop">
  <div style="display:flex;gap:10px;align-items:flex-start"><div><h2 id="pTitle"></h2><p id="pMeta" style="color:#a5b4fc"></p></div><div style="flex:1"></div><button class="ghost" id="closePlayerBtn">✕ Close</button></div>
@@ -305,9 +344,10 @@ function afterAuth(msg){sfx("unlock");$("authErr").innerHTML='<div class="ok">'+
 /* ---------- MATH LESSON ---------- */
 $("lessonBtn").addEventListener("click",()=>{
  const v=parseFloat($("lessonAns").value);
- if(v===5){lessonPassed=true;$("lessonOut").innerHTML='<div class="ok">✅ Correct — x = 5! Calculator unlocked. Enter the code and press =</div>';sfx("win");unlockCalcCard();}
- else{$("lessonOut").innerHTML='<div class="err">❌ Not quite. 3x = 21 − 6 = 15, so x = 15 ÷ 3. Try again!</div>';sfx("error");}
+ if(v===5){$("lessonOut").innerHTML='<div class="ok">✅ Correct — x = 5! (Practice only — you don\'t need to answer to enter.)</div>';sfx("win");}
+ else if($("lessonAns").value.trim()){$("lessonOut").innerHTML='<div class="err">Not quite — 3x = 21 − 6 = 15, so x = 15 ÷ 3. No stress, it\'s just practice!</div>';sfx("error");}
 });
+$("lessonsDoneBtn").addEventListener("click",()=>{lessonPassed=true;unlockCalcCard();sfx("unlock");$("lessonOut").innerHTML='<div class="ok">🎉 Calculator unlocked! Type the code and press =</div>';toast("Calculator unlocked 🧮");if(pendingUser)afterAuth("Ready! Enter the code on the calculator 👇");});
 $("lessonAns").addEventListener("keydown",e=>{if(e.key==="Enter")$("lessonBtn").click();});
 function unlockCalcCard(){const c=$("calcCard");c.style.opacity="1";c.style.pointerEvents="auto";}
 
@@ -348,19 +388,21 @@ function enterApp(){
 }
 
 /* ---------- NAV ---------- */
-function showPage(p){["games","browser","social","profile","settings"].forEach(x=>{const el=$("page-"+x);if(el)el.classList.toggle("hidden",x!==p);});document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="social"){renderFriends();renderRequests();}window.scrollTo({top:0,behavior:settings.motion?"auto":"smooth"});sfx("pop");}
+function showPage(p){["games","browser","music","social","profile","settings"].forEach(x=>{const el=$("page-"+x);if(el)el.classList.toggle("hidden",x!==p);});document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));if(p==="social"){renderFriends();renderRequests();}window.scrollTo({top:0,behavior:settings.motion?"auto":"smooth"});sfx("pop");}
 document.querySelectorAll(".navbtn[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 $("navAvatar").addEventListener("click",()=>showPage("profile"));
 
 /* ---------- BROWSER ---------- */
 let webHist=["https://en.wikipedia.org/wiki/Chess"],webIdx=0,webBookmarks=store.get("nexus_webBookmarks",[]);
+const BLOCKED_WORDS=["porn","xxx","sex ","sexual","nude","naked","adult video","gore","snuff","how to make a bomb","how to make explosives","suicide methods","self harm methods","darkweb market","buy drugs online","gambling site real money"];
+function isBlocked(txt){const t=" "+String(txt||"").toLowerCase()+" ";return BLOCKED_WORDS.some(w=>t.includes(w));}
 function normUrl(v){v=(v||"").trim();if(!v)return"";if(/^https?:\/\//i.test(v))return v;if(!/\s/.test(v)&&/^[^\s]+\.[a-z]{2,}(\/|$)/i.test(v))return"https://"+v;
  const eng=$("searchEngine")?$("searchEngine").value:"ddg";
- if(eng==="bing")return"https://www.bing.com/search?q="+encodeURIComponent(v);
+ if(eng==="bing")return"https://www.bing.com/search?q="+encodeURIComponent(v)+"&safeSearch=Strict";
  if(eng==="wiki")return"https://en.wikipedia.org/wiki/Special:Search?search="+encodeURIComponent(v);
- return"https://html.duckduckgo.com/html/?q="+encodeURIComponent(v);}
+ return"https://html.duckduckgo.com/html/?q="+encodeURIComponent(v)+"&kl=us-en&kp=-2";}
 function setFrame(u){$("urlBar").value=u;$("webFrame").src=u;}
-function goWeb(u,push){const v=normUrl(u||$("urlBar").value);if(!v)return;if(push!==false){webHist=webHist.slice(0,webIdx+1);webHist.push(v);webIdx++;}setFrame(v);sfx("click");}
+function goWeb(u,push){const raw=u||$("urlBar").value;if(isBlocked(raw)||isBlocked(normUrl(raw))){toast("🚫 Blocked — that search isn't allowed here. Try games, science, history or news!");sfx("error");notify("🚫 Blocked search","A blocked search was stopped by the safety filter.",true);return;}const v=normUrl(raw);if(!v)return;if(push!==false){webHist=webHist.slice(0,webIdx+1);webHist.push(v);webIdx++;}setFrame(v);sfx("click");}
 $("goWebBtn").addEventListener("click",()=>goWeb());
 $("urlBar").addEventListener("keydown",e=>{if(e.key==="Enter")goWeb();});
 document.querySelectorAll("[data-url]").forEach(b=>b.addEventListener("click",()=>goWeb(b.dataset.url)));
@@ -1063,7 +1105,12 @@ $("endCallBtn").addEventListener("click",()=>{if(stream){stream.getTracks().forE
 
 /* ---------- GROUP MEETINGS (PeerJS, share code only with friends) ---------- */
 let peer=null,meetStream=null,meetConns={},meetCalls={},isHost=false,meetCode="";
-function meetTiles(id,stream,label){const g=$("meetGrid");let v=g.querySelector('[data-peer="'+id+'"]');if(!v){v=document.createElement("video");v.setAttribute("data-peer",id);v.autoplay=true;v.playsInline=true;v.muted=id==="me";const wrap=document.createElement("div");wrap.appendChild(v);const cap=document.createElement("div");cap.style.cssText="text-align:center;font-size:12px;color:#c7d2fe;margin-top:2px";cap.textContent=label||id;wrap.appendChild(cap);v._wrap=wrap;g.appendChild(wrap);}if(v.srcObject!==stream)v.srcObject=stream;}
+function meetTiles(id,stream,label){const g=$("meetGrid");let v=g.querySelector('[data-peer="'+id+'"]');if(!v){v=document.createElement("video");v.setAttribute("data-peer",id);v.autoplay=true;v.playsInline=true;v.muted=(id==="me"||deafened);const wrap=document.createElement("div");wrap.className="tileWrap";wrap.appendChild(v);
+  const btns=document.createElement("div");btns.className="tileBtns";
+  const mb=document.createElement("button");mb.textContent="🔇";mb.title="Mute this person (for you)";mb.addEventListener("click",()=>{v.muted=!v.muted;mb.textContent=v.muted?"🔇":"🔊";mb.style.background=v.muted?"#ef4444":"#000b";});
+  const hb=document.createElement("button");hb.textContent="🙈";hb.title="Hide this person's camera";hb.addEventListener("click",()=>{v.style.visibility=v.style.visibility==="hidden"?"visible":"hidden";});
+  btns.appendChild(mb);btns.appendChild(hb);wrap.appendChild(btns);
+  const cap=document.createElement("div");cap.style.cssText="text-align:center;font-size:12px;color:#c7d2fe;margin-top:2px;padding:2px";cap.textContent=label||id;wrap.appendChild(cap);v._wrap=wrap;g.appendChild(wrap);}if(v.srcObject!==stream)v.srcObject=stream;if(deafened)v.muted=true;}
 function removeTile(id){const g=$("meetGrid");const v=g.querySelector('[data-peer="'+id+'"]');if(v&&v._wrap)v._wrap.remove();else if(v)v.remove();}
 async function getMedia(){if(meetStream)return meetStream;meetStream=await navigator.mediaDevices.getUserMedia({audio:true,video:true});return meetStream;}
 function attachConn(conn){conn.on("data",d=>handleMeetData(conn.peer,d));conn.on("close",()=>removePeer(conn.peer));}
@@ -1108,19 +1155,48 @@ $("createMeetingBtn").addEventListener("click",()=>{const code=Math.random().toS
 $("joinMeetingBtn").addEventListener("click",()=>{const code=($("joinCode").value||"").trim().toUpperCase();if(code.length<3){toast("Enter a meeting code first");return;}startMeeting(code,false);});
 $("leaveMeetingBtn").addEventListener("click",()=>{Object.values(meetCalls).forEach(c=>{try{c.close()}catch(e){}});if(peer){try{peer.destroy()}catch(e){}}peer=null;meetConns={};meetCalls={};$("meetGrid").innerHTML="";$("meetingStatus").textContent="You left the meeting 👋";$("leaveMeetingBtn").classList.add("hidden");toast("Left meeting");});
 
+/* ---------- IN-CALL CONTROLS ---------- */
+let deafened=false,screenStream=null,bgStream=null,bgTimer=null,bgCanvas=null;
+function setTrackEnabled(kind,on){const st=meetStream||stream;if(!st)return;st.getTracks().filter(t=>t.kind===kind).forEach(t=>t.enabled=on);}
+function replaceVideoTrack(newTrack){Object.values(meetCalls).forEach(c=>{try{const sender=c.peerConnection&&c.peerConnection.getSenders().find(s=>s.track&&s.track.kind==="video");if(sender)sender.replaceTrack(newTrack);}catch(e){}});}
+$("meetMuteBtn").addEventListener("click",()=>{const btn=$("meetMuteBtn");const nowOff=btn.textContent.includes("Unmute");setTrackEnabled("audio",nowOff);btn.textContent=nowOff?"🎙️ Mute me":"🔇 Unmute me";btn.classList.toggle("on",!nowOff);sfx("pop");});
+$("meetCamBtn").addEventListener("click",()=>{const btn=$("meetCamBtn");const nowOff=btn.textContent.includes("Show");setTrackEnabled("video",nowOff);const lv=document.querySelector('[data-peer="me"]');if(lv)lv.style.visibility=nowOff?"visible":"hidden";btn.textContent=nowOff?"📷 Hide camera":"📹 Show camera";btn.classList.toggle("on",!nowOff);sfx("pop");});
+$("meetDeafenBtn").addEventListener("click",()=>{deafened=!deafened;const btn=$("meetDeafenBtn");btn.textContent=deafened?"🙉 Undeafen":"🙉 Deafen";btn.classList.toggle("on",deafened);setTrackEnabled("audio",!deafened);document.querySelectorAll("#meetGrid video").forEach(v=>{v.muted=deafened||v.dataset.peer==="me";});const mb=$("meetMuteBtn");mb.textContent=deafened?"🔇 Unmute me (deafened)":"🎙️ Mute me";toast(deafened?"🙉 Deafened — you can't hear or be heard":"🔊 Deafen off");sfx(deafened?"error":"pop");});
+$("meetShareBtn").addEventListener("click",async()=>{
+ const btn=$("meetShareBtn");
+ if(screenStream){const vt=meetStream.getVideoTracks()[0];if(vt)replaceVideoTrack(vt);screenStream.getTracks().forEach(t=>t.stop());screenStream=null;meetTiles("me",meetStream,"You ("+me.name+")");btn.textContent="🖥️ Share screen";btn.classList.remove("on");toast("Screen share stopped");return;}
+ try{screenStream=await navigator.mediaDevices.getDisplayMedia({video:true});const st=screenStream.getVideoTracks()[0];replaceVideoTrack(st);meetTiles("me",screenStream,"Your screen 🖥️");btn.textContent="⏹ Stop sharing";btn.classList.add("on");st.onended=()=>$("meetShareBtn").click();toast("You're sharing your screen 🖥️");}catch(e){toast("Screen share cancelled/blocked: "+e.message);}
+});
+const CALL_BGS={beach:["#38bdf8","#fde68a","🏖️"],space:["#312e81","#0f172a","🚀"],forest:["#14532d","#052e16","🌲"],sunset:["#f97316","#7c2d12","🌅"],galaxy:["#581c87","#0b0620","🌌"]};
+$("callBg").addEventListener("change",async e=>{
+ const val=e.target.value;clearInterval(bgTimer);
+ if(bgStream){bgStream.getTracks().forEach(t=>t.stop());bgStream=null;}
+ const camTrack=meetStream&&meetStream.getVideoTracks()[0];
+ if(!val){if(camTrack)replaceVideoTrack(camTrack);if(meetStream)meetTiles("me",meetStream,"You ("+me.name+")");return;}
+ if(!meetStream){try{await getMedia();meetTiles("me",meetStream,"You ("+me.name+")");}catch(err){toast("Start a meeting first 🎥");e.target.value="";return;}}
+ const bg=CALL_BGS[val];bgCanvas=document.createElement("canvas");bgCanvas.width=640;bgCanvas.height=480;const bx=bgCanvas.getContext("2d");
+ bgTimer=setInterval(()=>{const grad=bx.createLinearGradient(0,0,0,480);grad.addColorStop(0,bg[0]);grad.addColorStop(1,bg[1]);bx.fillStyle=grad;bx.fillRect(0,0,640,480);bx.font="120px serif";bx.fillText(bg[2],40,240);bx.font="bold 28px Arial";bx.fillStyle="#ffffffcc";bx.fillText(val.toUpperCase(),36,440);
+  const lv=document.querySelector('[data-peer="me"]');if(lv&&lv.videoWidth){const w=210,h=158;bx.fillStyle="#000";bx.fillRect(640-w-14,480-h-14,w+8,h+8);try{bx.drawImage(lv,640-w-10,480-h-10,w,h);}catch(err){}}},66);
+ bgStream=bgCanvas.captureStream(15);replaceVideoTrack(bgStream.getVideoTracks()[0]);meetTiles("me",bgStream,"You • "+val+" bg 🖼️");toast("Virtual background on: "+val+" 🖼️");sfx("pop");
+});
+
 /* ---------- MUSIC ---------- */
 const TRACKS=[{name:"🎵 Chill Loops",tempo:92,roots:[220,174.61,261.63,196],wave:"sine"},{name:"🎮 Arcade Energy",tempo:132,roots:[261.63,220,329.63,392],wave:"square"},{name:"🚀 Space Drive",tempo:112,roots:[196,196,146.83,220],wave:"sawtooth"},{name:"🌿 Forest Calm",tempo:76,roots:[174.61,220,261.63,196],wave:"sine"},{name:"🏙️ City Nights",tempo:100,roots:[146.83,174.61,196,220],wave:"triangle"}];
 let musicTimer=null,musicStep=0,musicOn=false;
 function musicNote(f,delay,dur,type,vol){if(!musicOn)return;const a=audio();if(!a)return;try{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+delay;o.type=type;o.frequency.value=f;const v=(+$("musicVol").value/100)*vol;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+dur);}catch(e){}}
-function musicTick(){const tr=TRACKS[+$("musicTrack").value||0];const bar=(musicStep/8)|0,root=tr.roots[bar%tr.roots.length];const s=musicStep%8;
+let currentTrack=0;
+function renderTrackList(){$("trackList").innerHTML=TRACKS.map((t,i)=>'<button class="ghost" data-t="'+i+'" style="text-align:left'+(i===currentTrack?';border-color:#a78bfa;background:#8b5cf633':'')+'">'+t.name+' <span style="color:#94a3b8">• '+t.tempo+' BPM</span></button>').join("");document.querySelectorAll("#trackList [data-t]").forEach(b=>b.addEventListener("click",()=>{currentTrack=+b.dataset.t;const tr=TRACKS[currentTrack];$("musicTitle").textContent=tr.name;renderTrackList();if(musicOn){clearInterval(musicTimer);musicTimer=setInterval(musicTick,60000/tr.tempo/2);$("musicNow").textContent="Now playing: "+tr.name;}else $("musicNow").textContent="Selected: "+tr.name+" — press ▶";sfx("pop");}));}
+function eqAnim(){document.querySelectorAll("#eqBars i").forEach((b,i)=>{b.style.height=musicOn?(25+Math.random()*70)+"%":"16%";});}
+setInterval(eqAnim,240);
+function musicTick(){const tr=TRACKS[currentTrack];const bar=(musicStep/8)|0,root=tr.roots[bar%tr.roots.length];const s=musicStep%8;
  if(s%2===0)musicNote(root,0,.34,tr.wave,.16);
  const arp=[1,1.25,1.5,2,1.5,1.25,1.5,2][s];musicNote(root*arp,0,.2,tr.wave,.07);
  if(s===4)musicNote(root*2,.02,.3,tr.wave,.09);musicStep++;}
-function musicToggle(){audio();if(!settings.sound&&!musicOn){toast("Sound is off in Settings 🔊");return;}musicOn=!musicOn;$("musicPlay").textContent=musicOn?"⏸":"▶";const tr=TRACKS[+$("musicTrack").value||0];
+function musicToggle(){audio();if(!settings.sound&&!musicOn){toast("Sound is off in Settings 🔊");return;}musicOn=!musicOn;$("musicPlay").textContent=musicOn?"⏸":"▶";const tr=TRACKS[currentTrack];
  if(musicOn){$("musicNow").textContent="Now playing: "+tr.name;$("musicTitle").textContent=tr.name;clearInterval(musicTimer);musicTimer=setInterval(musicTick,60000/tr.tempo/2);musicTick();sfx("pop");}
  else{clearInterval(musicTimer);$("musicNow").textContent="Paused — press ▶ to resume";}}
 $("musicPlay").addEventListener("click",musicToggle);
-$("musicTrack").addEventListener("change",()=>{const tr=TRACKS[+$("musicTrack").value||0];$("musicTitle").textContent=tr.name;if(musicOn){clearInterval(musicTimer);musicTimer=setInterval(musicTick,60000/tr.tempo/2);}$("musicNow").textContent=musicOn?"Now playing: "+tr.name:"Pick a track & press play";});
+renderTrackList();
 
 /* ---------- WIRING / INIT ---------- */
 $("btnNotifyLogin")&&$("btnNotifyLogin").addEventListener("click",requestNotify);
